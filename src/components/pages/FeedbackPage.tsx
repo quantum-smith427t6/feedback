@@ -3,12 +3,12 @@ import { useFeedbackStore } from '../../stores/feedbackStore';
 import FeedbackList from '../FeedbackList';
 
 export default function FeedbackPage() {
-  const feedbackState = useFeedbackStore();
+  const { items } = useFeedbackStore();
 
   return (
     <>
       <div className="d-flex w-full h-screen">
-        <FeedbackList state={feedbackState} />
+        <FeedbackList items={items.filter((item) => item.status === 'open')} />
       </div>
     </>
   );
